@@ -1,0 +1,148 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Page title block
+.page-title {
+  margin-bottom: 1.75rem;
+  .eyebrow {
+    display: block; font-size: .72rem; letter-spacing: .25em; text-transform: uppercase;
+    color: $c-sky; margin-bottom: .4rem;
+  }
+}
+
+.tagline { font-weight: 700; color: #fff; }
+
+.neon { @include neon-text; }
+
+// Hero on the home page
+.hero {
+  margin-bottom: 2rem;
+  .hero-logo { width: 88px; height: 88px; margin-bottom: 1.5rem; filter: drop-shadow(0 0 10px rgba(94, 231, 255, .6)); animation: pulse 4s ease-in-out infinite; }
+  h1 { font-size: 1.5rem; letter-spacing: .04em; }
+}
+
+@keyframes pulse {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(94, 231, 255, .45)); }
+  50%      { filter: drop-shadow(0 0 16px rgba(94, 231, 255, .85)); }
+}
+
+// Numbered goals list
+.goal-list {
+  list-style: none; margin: 0; padding: 0;
+  li { padding: 1.25rem 0; border-top: 1px solid $c-line; &:last-child { border-bottom: 1px solid $c-line; } }
+  .num { @include neon-text($glow-sm); font-weight: 700; margin-right: .5rem; }
+  h3 { display: inline; }
+  p { margin: .5rem 0 0; color: $c-text-dim; }
+}
+
+// Card grid (research, infrastructure, updates)
+.grid {
+  display: grid; gap: 1px; background: $c-line; border: 1px solid $c-line; margin: 1.5rem 0;
+  grid-template-columns: 1fr;
+  @include up($bp-sm) { grid-template-columns: 1fr 1fr; }
+}
+.card {
+  background: $c-bg-soft; padding: 1.25rem;
+  transition: background .25s $ease;
+  h3 { font-size: .95rem; }
+  p { color: $c-text-dim; font-size: .9rem; margin: 0; }
+  &:hover { background: $c-surface; h3 { @include neon-text($glow-sm); } }
+}
+
+// Location list
+.locations {
+  list-style: none; padding: 0; margin: 1rem 0 1.5rem;
+  li::before { content: "› "; color: $c-neon; }
+}
+
+// Updates list
+.post-list {
+  list-style: none; padding: 0; margin: 0;
+  li { padding: 1rem 0; border-top: 1px solid $c-line; }
+  time { display: block; font-size: .75rem; color: $c-sky; margin-bottom: .2rem; }
+}
+
+// Buttons
+.btn {
+  display: inline-block; padding: .6rem 1.2rem;
+  border: 1px solid $c-sky; color: $c-neon; font: inherit; font-size: .85rem;
+  background: transparent; cursor: pointer;
+  transition: box-shadow .2s $ease, background .2s $ease;
+  &:hover { background: rgba(56, 189, 248, .08); box-shadow: $glow-md; text-shadow: $glow-sm; }
+  &:focus-visible { @include focus-ring; }
+}
+
+// Forms
+.form {
+  display: grid; gap: 1rem; margin-top: 1.5rem;
+  label { display: grid; gap: .35rem; font-size: .8rem; color: $c-text-dim; }
+  input, textarea, select {
+    width: 100%; font: inherit; font-size: .9rem; color: $c-text;
+    background: $c-bg-soft; border: 1px solid $c-line; padding: .65rem .75rem; border-radius: 0;
+    &:focus { outline: none; border-color: $c-neon; box-shadow: $glow-sm; }
+  }
+  textarea { min-height: 140px; resize: vertical; }
+}
+
+// Placeholder marker for content still to come
+.placeholder { color: $c-text-dim; font-style: italic; }
+
+// ---------- Added for long-form content ----------
+
+// Section heading with eyebrow
+.section {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid $c-line;
+  .eyebrow {
+    display: block; font-size: .72rem; letter-spacing: .25em; text-transform: uppercase;
+    color: $c-sky; margin-bottom: .4rem;
+  }
+  > h2 { margin-top: 0; }
+}
+
+// Short stacked lines ("Fire expanded what we could do.")
+.cascade {
+  margin: 1.5rem 0;
+  p { margin: 0 0 .35rem; color: $c-text-dim; }
+  p:last-child { color: #fff; }
+}
+
+// Highlighted thesis / key statement
+.pull {
+  margin: 2rem 0;
+  padding: 1.1rem 1.25rem;
+  border-left: 2px solid $c-neon;
+  background: linear-gradient(90deg, rgba(56, 189, 248, .08), transparent);
+  box-shadow: -6px 0 14px -8px rgba(94, 231, 255, .7);
+  p { margin: 0; color: #fff; font-weight: 700; }
+}
+
+// Arrow bullet list
+.arrow-list {
+  list-style: none; padding: 0; margin: 1rem 0 1.5rem;
+  li { padding: .15rem 0; break-inside: avoid; }
+  li::before { content: "› "; color: $c-neon; }
+  &.cols { @include up($bp-sm) { columns: 2; column-gap: 2rem; } }
+}
+
+// Card with subtitle (locations)
+.card .sub { display: block; color: $c-sky; font-size: .8rem; margin-bottom: .5rem; }
+.grid.one { grid-template-columns: 1fr; }
+
+// Closing statement block
+.statement {
+  margin: 3.5rem 0 1rem;
+  padding: 2rem 0;
+  border-top: 1px solid $c-line;
+  border-bottom: 1px solid $c-line;
+  .eyebrow { display: block; font-size: .72rem; letter-spacing: .25em; text-transform: uppercase; color: $c-sky; margin-bottom: .6rem; }
+  h2 { @include neon-text; font-size: 1.4rem; letter-spacing: .12em; margin: 0 0 1.25rem; }
+  p { margin: 0 0 .5rem; }
+  .sign { margin-top: 1.5rem; font-weight: 700; letter-spacing: .18em; color: #fff; }
+}
+
+.note { font-size: .78rem; color: $c-text-dim; border-left: 1px solid $c-line; padding-left: .75rem; }
+
+// h1 with tagline inside (SEO: keyword-rich single H1)
+.hero h1 .tagline { display: block; font-size: 1rem; letter-spacing: 0; margin-top: .5rem; }
